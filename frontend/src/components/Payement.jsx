@@ -228,6 +228,7 @@ const Payment = () => {
             ))}
           </tbody>
         </table>
+        </div>
 
         {/* Total */}
         <div className="flex justify-between mt-6">
