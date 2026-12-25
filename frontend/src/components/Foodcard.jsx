@@ -9,29 +9,28 @@ import { FaStar } from "react-icons/fa";
 import { useDispatch, useSelector} from "react-redux"
 import { getcart } from "../helper/getcart";
 import { setCart } from "../../redux/Slices/Cartslices";
-
- 
+import API from "../utils/axios";
 
 
 const Foodcard = ({ id, name, img, rating, desc, price, handleToast }) => {
 const dispatch = useDispatch();
   const user = useSelector( state=> state.Auth.user)
-  const addTocart = async ({ id, name, price, img, quantity }) => {
-    const res = await axios.post(`http://localhost:5002/api/food/addtocart/${user._id}`, {
-      id,
-      name,
-      price,
-      image: img,
-      quantity
-    }, { withCredentials: true })
-    const data = res.data;
-    toast.success(data.message);
-    
-    getcart(user).then((data) => {
-   
-      dispatch(setCart(data));
-    })
-  }
+ const addTocart = async ({ id, name, price, img, quantity }) => {
+  const res = await API.post(`/food/addtocart/${user._id}`, {
+    id,
+    name,
+    price,
+    image: img,
+    quantity
+  });
+
+  const data = res.data;
+  toast.success(data.message);
+
+  getcart(user).then((data) => {
+    dispatch(setCart(data));
+  });
+};
  
 
   
@@ -54,7 +53,7 @@ const dispatch = useDispatch();
           // }}
            !user? toast.error("please login to addtocart") :addTocart({id,name,price,img,quantity:1})
         }}
-          className="w-auto p-1 font-normal text-white bg-green-400 rounded-lg  hover:scale-95">Add to Card</button>
+          className="w-auto p-1 font-normal text-white bg-green-400 rounded-lg hover:scale-95">Add to Card</button>
           </div>
     </div>
   </>)

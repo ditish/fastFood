@@ -1,4 +1,4 @@
-import axios from "axios";
+import API from "../utils/axios";
 import { useState } from "react";
 import {  useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -37,73 +37,83 @@ const Payment = () => {
 
   // 3️⃣ API call
   const confirmOrder = async () => {
-  
-    try {
-      const res = await axios.post(
-        "http://localhost:5002/api/checkout",
-        {
-          userId: user?._id,
-          items,
-          totalAmount,
-          paymentMethod,
-          status,
-        },
-        { withCredentials: true }
-      );
-      dispatch(setOrder(res.data))
-      const orderId = await res.data.order._id
-      console.log("this is orderid1", orderId);
-      await handleOnsubmitAdress(orderId);
-      console.log("this is the confirm order", res.data.message);
-      
-      toast.success(res.data.message)
-    } catch (error) {
-      console.error(error);
-    }
-   
-  
-  };
-    const handleOnsubmitAdress = async(orderId) => {
-
-      try {
-        await axios.post(
-          "http://localhost:5002/api/contact",
-          {
-            userId: user._id,
-            orderId,
-            city,
-            phone,
-            address
-          },
-             { withCredentials: true }
-        )
-        if (paymentMethod === "Online") {
-          SetconfrimOrder(true);
-      setEsewaOrderId(orderId); // trigger render
-    
-        } else {
-          navigate("/success")
-        }
-      } catch (error) {
-        console.log(error)
-        toast.error(error.response.data.message)
-      }
-  }
-  const handlePayment = async () => {
-    console.log("this is orderId 2",esewaOrderId)
   try {
-    const res = await axios.post("http://localhost:5002/api/payment/initiate", {
+    const res = await API.post(
+      "/checkout",
+      {
+        userId: user?._id,
+        items,
+        totalAmount,
+        paymentMethod,
+        status,
+      }
+    );
+
+    dispatch(setOrder(res.data));
+
+    const orderId = res.data.order._id;
+
+    console.log("this is orderid1", orderId);
+
+    await handleOnsubmitAdress(orderId);
+
+    console.log("this is the confirm order", res.data.message);
+
+    toast.success(res.data.message);
+
+  } catch (error) {
+    console.error(error);
+
+    toast.error(
+      error.response?.data?.message || "Unable to confirm order"
+    );
+  }
+};
+ const handleOnsubmitAdress = async (orderId) => {
+  try {
+    await API.post("/contact", {
+      userId: user._id,
+      orderId,
+      city,
+      phone,
+      address
+    });
+
+    if (paymentMethod === "Online") {
+      SetconfrimOrder(true);
+      setEsewaOrderId(orderId);
+    } else {
+      navigate("/success");
+    }
+
+  } catch (error) {
+    console.log(error);
+
+    toast.error(
+      error.response?.data?.message || "Unable to submit address"
+    );
+  }
+};
+ const handlePayment = async () => {
+  console.log("this is orderId 2", esewaOrderId);
+
+  try {
+    const res = await API.post("/payment/initiate", {
       amount: totalAmount,
-      orderId:esewaOrderId
+      orderId: esewaOrderId
     });
 
     // Backend sends eSewa URL
     window.location.href = res.data.paymentUrl;
 
   } catch (err) {
-    console.log("there is problem while paying with esewa" , err)
+    console.log("There is a problem while paying with eSewa:", err);
+
+    toast.error(
+      err.response?.data?.message || "Payment initiation failed"
+    );
   }
-}
+};
 
   return (
     <div className="flex justify-center min-h-screen p-6 bg-gray-100">

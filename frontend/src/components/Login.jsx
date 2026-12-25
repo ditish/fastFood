@@ -1,4 +1,4 @@
-import axios from "axios";
+import API from "../utils/axios";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
@@ -12,36 +12,33 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const handleSubmit =  async(e) => {
-    e.preventDefault();
-    console.log("Email:", email, "Password:", password);
-    try {
-      const res = await axios.post("http://localhost:5002/api/auth/login", {
-        email,
-        password
-      },
-        {
-        withCredentials: true
-      }
-      )
-      if (res.status == 200) {
-        dispatch(loginUser());
+ const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  console.log("Email:", email, "Password:", password);
+
+  try {
+    const res = await API.post("/auth/login", {
+      email,
+      password
+    });
+
+    if (res.status === 200) {
+      dispatch(loginUser());
       toast.success(res.data.message);
       navigate("/");
-      
-      }
-      
-      
-    } catch (error) {
-    
-      console.log(error)
-      if (error.response) {
-        toast.error(error.response.data.message || "something went wrong")
-      }
     }
-    
 
-  };
+  } catch (error) {
+    console.log(error);
+
+    if (error.response) {
+      toast.error(error.response.data.message || "Something went wrong");
+    } else {
+      toast.error("Unable to connect to the server");
+    }
+  }
+};
 
   return (
     <div className="flex items-center justify-center min-h-screen p-4 bg-gray-100">

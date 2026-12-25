@@ -1,4 +1,4 @@
-import axios from "axios";
+import API from "../utils/axios";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
@@ -13,30 +13,34 @@ export default function SignupPage() {
   const [click,setClick]=useState(false)
   
 
-  const handleSubmit = async (e) => {
-    
-    e.preventDefault();
-    if (loading) return;
-    Setloading(true);
-    try {
-      const res = await axios.post(`http://localhost:5002/api/auth/resetPassword`, { email }, { withCredentials: true });
-      console.log("this is response", res.status);
-      if (res.status == 200) {
-         toast.success(res.data.message)
-       navigate("/Verifyotp") 
-      }
-    } catch (error) {
-      console.log("err while generating otp",error)
-      toast.error(error.response.data.message)
-      
-    } finally {
-      Setloading(false);
+ const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  if (loading) return;
+
+  Setloading(true);
+
+  try {
+    const res = await API.post("/auth/resetPassword", { email });
+
+    console.log("this is response", res.status);
+
+    if (res.status === 200) {
+      toast.success(res.data.message);
+      navigate("/Verifyotp");
     }
-   
-    
-  
- 
-  };
+
+  } catch (error) {
+    console.log("Error while generating OTP:", error);
+
+    toast.error(
+      error.response?.data?.message || "Unable to generate OTP"
+    );
+
+  } finally {
+    Setloading(false);
+  }
+};
 
   return (
     <div className="flex items-center justify-center min-h-screen p-4 bg-gray-100">

@@ -1,4 +1,4 @@
-import axios from "axios";
+import API from "../utils/axios";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { SyncLoader } from "react-spinners";
@@ -23,15 +23,18 @@ export default function PaymentSuccess() {
   useEffect(() => {
     if (!orderId) return;
 
-    const fetchOrder = async () => {
-      try {
-        console.log("this is orderId", orderId);
-        const res = await axios.get(`http://localhost:5002/api/order/${orderId}`);
-        setOrder(res.data.order);
-      } catch (err) {
-        console.log("Failed to fetch order", err);
-      }
-    };
+   const fetchOrder = async () => {
+  try {
+    console.log("this is orderId", orderId);
+
+    const res = await API.get(`/order/${orderId}`);
+
+    setOrder(res.data.order);
+
+  } catch (err) {
+    console.log("Failed to fetch order", err);
+  }
+};
 
     fetchOrder();
   }, [orderId]);

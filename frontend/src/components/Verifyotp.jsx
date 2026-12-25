@@ -1,4 +1,4 @@
-import axios from "axios";
+import API from "../utils/axios";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
@@ -9,21 +9,26 @@ export default function SignupPage() {
   const [otp, setotp] = useState("");
   const [newpassword, SetnewPassword] = useState("");
 
-  const handleSubmit = async(e) => {
-    e.preventDefault();
-    try {
-      const res =  await axios.post(`http://localhost:5002/api/auth/verifyotp`, { otp ,newpassword})
-      
-        toast.success(res.data.message)
-        navigate('/login')
-    
-      }
-     catch (error) {
-      toast.error(error.response.data.message)
-      console.log("this is err".error.status);
-    }
-    
-  };
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  try {
+    const res = await API.post("/auth/verifyotp", {
+      otp,
+      newpassword
+    });
+
+    toast.success(res.data.message);
+    navigate("/login");
+
+  } catch (error) {
+    console.log("OTP verification error:", error);
+
+    toast.error(
+      error.response?.data?.message || "OTP verification failed"
+    );
+  }
+};
 
   return (
     <div className="flex items-center justify-center min-h-screen p-4 bg-gray-100">

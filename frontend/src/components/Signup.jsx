@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios"
+import API from "../utils/axios";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
@@ -9,24 +9,30 @@ export default function SignupPage() {
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-try {
-const res = await axios.post(
-"http://localhost:5002/api/auth/signup",
-{ name, email, password },
-{ withCredentials: true }
-  );
-  if (res.status === 200) {
-    console.log("this is sucess message",res.data.message)
-    toast.success(res.data.message);
-    navigate("/login")
+ const handleSubmit = async (e) => {
+  e.preventDefault();
 
+  try {
+    const res = await API.post("/auth/signup", {
+      name,
+      email,
+      password
+    });
+
+    if (res.status === 200) {
+      console.log("This is success message", res.data.message);
+
+      toast.success(res.data.message);
+      navigate("/login");
+    }
+
+  } catch (error) {
+    console.log("AXIOS ERROR:", error);
+
+    toast.error(
+      error.response?.data?.message || "Signup failed. Please try again."
+    );
   }
-} catch (error) {
-  console.log("AXIOS ERROR:", error.response.data.message)
-toast.error(error.response.data.message );
-}
 };
 
   return (
