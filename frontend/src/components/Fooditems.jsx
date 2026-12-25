@@ -21,7 +21,7 @@ const Fooditems = () => {
 
   return (
     <>
-      <div className="flex flex-wrap justify-center gap-10 m-6 lg:justify-normal">
+      <div className="flex flex-wrap justify-center gap-3 sm:gap-5 lg:gap-10 m-2 sm:m-6 lg:justify-normal">
         {filteredFoods.length === 0 ? (
           <div className="w-full text-xl text-center text-gray-500">
             No items found

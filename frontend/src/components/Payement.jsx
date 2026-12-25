@@ -116,12 +116,12 @@ const Payment = () => {
 };
 
   return (
-    <div className="flex justify-center min-h-screen p-6 bg-gray-100">
-      <div className="w-full max-w-3xl p-6 bg-white shadow-lg rounded-2xl">
+    <div className="flex justify-center min-h-screen p-3 sm:p-6 bg-gray-100">
+      <div className="w-full max-w-3xl p-4 sm:p-6 bg-white shadow-lg rounded-2xl">
         <h2 className="mb-4 text-2xl font-semibold">Order Details</h2>
 
         {/* Order Info */}
-        <div className="grid grid-cols-2 gap-4 mb-6 text-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-6 text-sm">
           <p>
             <span className="font-medium">Order Status:</span>
             <span className="px-2 py-1 ml-2 text-white bg-yellow-500 rounded">
@@ -135,7 +135,7 @@ const Payment = () => {
 <div className="mb-6">
   <p className="mb-2 font-medium">Payment Method</p>
 
-  <div className="flex gap-6">
+  <div className="flex flex-col sm:flex-row gap-3 sm:gap-6">
     <label className="flex items-center gap-2">
       <input
         type="radio"
@@ -205,7 +205,8 @@ const Payment = () => {
         
 
         {/* Items Table */}
-        <table className="w-full border border-gray-200 rounded-lg">
+        <div className="w-full overflow-x-auto">
+        <table className="w-full min-w-[420px] sm:min-w-0 border border-gray-200 rounded-lg text-xs sm:text-sm">
           <thead className="bg-gray-100">
             <tr>
               <th className="p-3">Food</th>
@@ -217,10 +218,10 @@ const Payment = () => {
           <tbody>
             {items.map((item, index) => (
               <tr key={index} className="border-t">
-                <td className="p-3">{item.foodName}</td>
-                <td className="p-3">{item.quantity}</td>
-                <td className="p-3">Rs. {item.price}</td>
-                <td className="p-3 font-medium">
+                <td className="p-2 sm:p-3 break-words">{item.foodName}</td>
+                <td className="p-2 sm:p-3">{item.quantity}</td>
+                <td className="p-2 sm:p-3 whitespace-nowrap">Rs. {item.price}</td>
+                <td className="p-2 sm:p-3 font-medium whitespace-nowrap">
                   Rs. {item.totalPrice}
                 </td>
               </tr>
@@ -237,7 +238,7 @@ const Payment = () => {
         </div>
 
         {/* Buttons */}
-        <div className="flex gap-4 mt-6">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6">
           <button
             onClick={async () => {
                await confirmOrder()
@@ -261,7 +262,7 @@ const Payment = () => {
          
         {paymentMethod === "Online" && confrimOrder && (
           <>
-            <div className="flex flex-row items-baseline ">
+            <div className="flex flex-wrap items-center gap-2 ">
               <div>pay with</div><button onClick={handlePayment}><img className="w-24" src="/esewa.png" alt="esewa.png" /></button>
               </div>
             </>         

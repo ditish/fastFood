@@ -48,19 +48,19 @@ const Navbar = () => {
   
   return (
     <>
-      <nav className="relative flex flex-col items-center justify-between lg:flex-row bg-slate-500">
+      <nav className="relative flex flex-col items-stretch sm:items-center justify-between gap-2 px-3 py-3 sm:flex-row bg-slate-500">
               <div className="p-3">
                   
-          <h3 className="text-2xl text-white-700">
+          <h3 className="text-base sm:text-2xl text-white-700">
             {new Date().toUTCString().slice(0, 16)}
                   </h3>
-                  <h1 className="text-3xl font-bold transition-all hover:text-gray-300">DITISH FOOD</h1></div>
+                  <h1 className="text-2xl sm:text-3xl font-bold transition-all hover:text-gray-300">DITISH FOOD</h1></div>
         
-              <div className="absolute p-3 lg:right-11 bottom-2" >
-              <input onChange={(e)=>{dispatch(setsearch(e.target.value))}}  className="p-3 text-sm duration-500 rounded-md outline-none cursor-pointer lg:w-80 border-white-600 hover:scale-95"type="input" name="search" id="" placeholder="search here" autoComplete="on"></input>    
+              <div className="w-full sm:absolute sm:w-auto sm:p-3 sm:right-11 sm:bottom-2" >
+              <input onChange={(e)=>{dispatch(setsearch(e.target.value))}}  className="w-full sm:w-56 lg:w-80 p-3 text-sm duration-500 rounded-md outline-none cursor-pointer border-white-600 hover:scale-95"type="input" name="search" id="" placeholder="search here" autoComplete="on"></input>    
          </div>
-         <MdMenu className={`absolute m-1  bottom-0 right-0 lg:right lg:top-6 text-3xl ${navToggle && "hidden"} cursor-pointer hover:text-gray-300 transition-all`} onClick={()=>{SetnavToggle(true)}}/>
-        <IoClose className={`absolute m-1 right-0  bottom-0 lg:right lg:top-6 text-3xl ${!navToggle && "hidden"} cursor-pointer hover:text-gray-300 transition-all`} onClick={() => { SetnavToggle(false) }} />
+         <MdMenu className={`absolute m-1 top-3 right-2 sm:top-6 sm:right-2 text-3xl ${navToggle && "hidden"} cursor-pointer hover:text-gray-300 transition-all`} onClick={()=>{SetnavToggle(true)}}/>
+        <IoClose className={`absolute m-1 top-3 right-2 sm:top-6 sm:right-2 text-3xl ${!navToggle && "hidden"} cursor-pointer hover:text-gray-300 transition-all`} onClick={() => { SetnavToggle(false) }} />
          <Navlist  navToggle = { navToggle } SetnavToggle = { SetnavToggle } Auth = { Auth }></Navlist>
         </nav>
     </>

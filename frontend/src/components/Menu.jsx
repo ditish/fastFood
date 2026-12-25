@@ -23,7 +23,7 @@ const Menu = () => {
       <>
          
           <div className=" inline-block text-gray-400  m-2 hover:font-semibold transition-all">find all the items</div>
-          <div className="flex overflow-x-scroll m-2 scroll-smooth lg:overflow-x-hidden">
+          <div className="flex overflow-x-auto m-2 py-2 scroll-smooth lg:overflow-x-hidden">
         <button onClick={()=>dispatch(setcategory('ALL'))} className={`"mx-2 px-3 py-1 bg-gray-300 rounded-md hover:bg-green-400 hover:text-white transition-all ease-in-out)"${SelectedCategory==='ALL' && "bg-green-400 "}`}>All</button>
         {categoris.map((category, index) => {
           return (

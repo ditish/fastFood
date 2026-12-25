@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 export default function PaymentFailed() {
   return (
     <div className="flex items-center justify-center min-h-screen bg-red-50">
-      <div className="w-full max-w-md p-10 text-center bg-white shadow-lg rounded-xl">
+      <div className="w-full max-w-md p-5 sm:p-10 text-center bg-white shadow-lg rounded-xl">
 
         {/* ❌ Icon */}
         <div className="mb-4 text-6xl text-red-600">❌</div>
@@ -19,17 +19,17 @@ export default function PaymentFailed() {
         </p>
 
         {/* Retry / Home buttons */}
-        <div className="flex justify-center gap-4">
+        <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
           <Link
             to="/checkout"
-            className="px-6 py-2 text-white transition bg-red-600 rounded hover:bg-red-700"
+            className="w-full sm:w-auto px-6 py-2 text-white transition bg-red-600 rounded hover:bg-red-700"
           >
             Try Again
           </Link>
 
           <Link
             to="/"
-            className="px-6 py-2 transition border rounded hover:bg-gray-100"
+            className="w-full sm:w-auto px-6 py-2 transition border rounded hover:bg-gray-100"
           >
             Home
           </Link>

@@ -50,7 +50,7 @@ export default function PaymentSuccess() {
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-green-50">
-      <div className="w-full max-w-md p-10 text-center bg-white shadow-lg rounded-xl">
+      <div className="w-full max-w-md p-5 sm:p-10 text-center bg-white shadow-lg rounded-xl">
         <div className="mb-4 text-6xl">✅</div>
 
         <h1 className="mb-2 text-3xl font-bold text-green-600">
@@ -73,8 +73,8 @@ export default function PaymentSuccess() {
           </p>
         </div>
 
-        <div className="flex justify-center gap-4">
-          <Link to="/" className="px-6 py-3 bg-green-400 border rounded">
+        <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+          <Link to="/" className="w-full sm:w-auto px-6 py-3 bg-green-400 border rounded">
             Home
           </Link>
         </div>

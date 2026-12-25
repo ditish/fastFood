@@ -37,16 +37,16 @@ const dispatch = useDispatch();
  
   return (<>
     
-      <div className="w-[250px] rounded-md bg-white m-2 p-1 ">
+      <div className="w-full max-w-[250px] sm:w-[250px] rounded-md bg-white m-2 p-2 ">
           <img className=" hover:scale-90 transition-all duration-100  ease-in-out p-2 w-auto h-[130px] cursor-grab" src={img} alt="" />
 
-          <div className="flex justify-between m-1"> 
+          <div className="flex flex-wrap items-start justify-between gap-2 m-1"> 
               <div className="font-semibold">{ name }</div>
               <span className="font-semibold text-green-400">₹{ price}</span>
               
           </div>
           <p className="m-1 text-sm">{desc.slice(0,50 )}... </p>
-          <div className="flex items-center justify-between m-1 ">
+          <div className="flex flex-wrap items-center justify-between gap-2 m-1 ">
               <span className="flex items-center font-semibold"><FaStar className="text-yellow-400" />{ rating}</span>
         <button onClick={() => {
           //   dispatch(addtoCart({ id, name, price, rating,  img, qty: 1 },handleToast(name)))
